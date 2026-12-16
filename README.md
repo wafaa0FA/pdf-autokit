@@ -51,6 +51,7 @@ Tools: `pdf_info`, `pdf_extract_text`, `pdf_merge`, `pdf_split`, `pdf_rotate`, `
 
 ## Tests and benchmark
 ```bash
+python -m pip install -e ".[dev]"     # test dependencies (pytest, mcp)
 python -m pytest -q          # 15 tests; needs reportlab (installed via .[dev]) to generate PDFs
 python benchmarks/bench.py 20 50 --write
 ```

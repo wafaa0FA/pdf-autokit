@@ -1,4 +1,4 @@
-# PDF AutoKit — PDF Automation Toolkit
+﻿# PDF AutoKit â€” PDF Automation Toolkit
 
 Merge, split, rotate, compress and extract text from PDFs from one small CLI. Built on [`pypdf`](https://pypi.org/project/pypdf/) (pure Python, offline). Inputs are never modified and outputs never silently overwrite existing files.
 
@@ -47,7 +47,7 @@ Tools: `pdf_info`, `pdf_extract_text`, `pdf_merge`, `pdf_split`, `pdf_rotate`, `
 - Compression is **lossless by default** (deflate of content streams + duplicate-object removal). Gains depend on the input: uncompressed producers shrink a lot, already-compressed files only a little, and image-heavy scans barely at all unless you opt in to `--image-quality` (lossy). If the result is not smaller, the original bytes are copied.
 - Text extraction needs real text; scanned image PDFs return a warning (use OCR, see the ScanToText project in this portfolio).
 - Bookmarks/forms may not survive merge or split perfectly (pypdf behavior).
-- `--image-quality` is only exercised by a smoke path, not benchmarked.
+- `--image-quality` (lossy) is not covered by tests or benchmarks; treat it as experimental.
 
 ## Tests and benchmark
 ```bash
@@ -57,3 +57,4 @@ python benchmarks/bench.py 20 50 --write
 See [BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md).
 
 License: MIT
+

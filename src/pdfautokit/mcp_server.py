@@ -55,6 +55,25 @@ def pdf_compress(path: str, output: str) -> dict:
     return core.compress(_check(path), _check(output))
 
 
+def _safe(fn):
+    """Report the real reason a tool failed (e.g. 'outside the authorized directories') instead of a generic error."""
+    import functools
+    try:
+        from mcp.server.fastmcp.exceptions import ToolError
+    except ImportError:
+        from mcp.server.mcpserver.exceptions import ToolError
+
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        try:
+            return fn(*args, **kwargs)
+        except ToolError:
+            raise
+        except Exception as e:  # noqa: BLE001 - deliberately broad: every failure becomes a readable tool error
+            raise ToolError(f"{type(e).__name__}: {e}") from None
+    return wrapper
+
+
 def main() -> None:
     try:
         from mcp.server.fastmcp import FastMCP
@@ -67,7 +86,7 @@ def main() -> None:
     ALLOWED[:] = [Path(x).resolve() for x in a.allow + env]
     mcp = FastMCP("pdfautokit")
     for fn in (pdf_info, pdf_extract_text, pdf_merge, pdf_split, pdf_rotate, pdf_compress):
-        mcp.tool()(fn)
+        mcp.tool()(_safe(fn))
     mcp.run(transport="stdio")
 
 

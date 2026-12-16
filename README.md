@@ -1,5 +1,7 @@
 # PDF AutoKit — PDF Automation Toolkit
 
+[![CI](https://github.com/wafaa0FA/pdf-autokit/actions/workflows/ci.yml/badge.svg)](https://github.com/wafaa0FA/pdf-autokit/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
+
 Merge, split, rotate, compress and extract text from PDFs from one small CLI. Built on [`pypdf`](https://pypi.org/project/pypdf/) (pure Python, offline). Inputs are never modified and outputs never silently overwrite existing files.
 
 ![demo](docs/demo.png)
@@ -8,7 +10,7 @@ Merge, split, rotate, compress and extract text from PDFs from one small CLI. Bu
 ## Install and run
 
 ```bash
-git clone <repo-url> && cd PDFAutoKit
+git clone https://github.com/wafaa0FA/pdf-autokit.git && cd pdf-autokit
 python -m pip install -e .
 python -m pdfautokit demo
 ```
@@ -41,6 +43,26 @@ pip install -e ".[mcp]"
 pdfautokit-mcp --allow ~/Documents/pdfs
 ```
 Tools: `pdf_info`, `pdf_extract_text`, `pdf_merge`, `pdf_split`, `pdf_rotate`, `pdf_compress`. Every input and output path must be inside an `--allow` directory; there are no delete or overwrite tools, so nothing destructive is exposed. The CLI works without MCP.
+
+### MCP client configuration
+Install the package with its MCP extra into the Python your client will use (`python -m pip install -e ".[mcp]"`), then register the server. `python -m pdfautokit.mcp_server` works on Windows, macOS and Linux without relying on PATH.
+
+**Claude Desktop** (`claude_desktop_config.json`):
+```json
+{
+  "mcpServers": {
+    "pdfautokit": {
+      "command": "python",
+      "args": ["-m", "pdfautokit.mcp_server", "--allow", "/path/to/folder"]
+    }
+  }
+}
+```
+**Claude Code:** `claude mcp add pdfautokit -- python -m pdfautokit.mcp_server --allow /path/to/folder`
+
+Any other stdio MCP client takes the same command and arguments. Use an absolute path to the right interpreter (for example your virtual environment's `python`) if `python` is not the one with PDFAutoKit installed. `--allow` may be repeated; `PDFAUTOKIT_ALLOWED_DIRS` (path-separator list) is an alternative. With no allowed directory the server refuses every path.
+
+**What was verified** (real stdio sessions, see `tests/test_mcp.py`): the server starts, tools are discovered, tools return structured results on the bundled sample data, paths outside the allowed directories are refused with a readable reason and no side effect. Tools only create new output files and refuse to overwrite existing ones; input PDFs are never modified.
 
 ## Supported formats and limitations
 - PDF only. Password-protected PDFs are rejected with a clear error (no password option yet).

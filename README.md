@@ -71,6 +71,9 @@ Any other stdio MCP client takes the same command and arguments. Use an absolute
 - Bookmarks/forms may not survive merge or split perfectly (pypdf behavior).
 - `--image-quality` (lossy) is not covered by tests or benchmarks; treat it as experimental.
 
+## Platform support
+GitHub Actions installs the package, runs the test suite and runs the demo on **Ubuntu, Windows and macOS** with **Python 3.10, 3.12 and 3.13** (9 jobs) on every push; all 9 jobs passed on the commit that added this section (Ubuntu 16 passed, Windows 16 passed, macOS 16 passed). The CI badge at the top shows the current status. Other Python versions and operating-system releases were not tested.
+
 ## Tests and benchmark
 ```bash
 python -m pip install -e ".[dev]"     # test dependencies (pytest, mcp)

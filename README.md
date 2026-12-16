@@ -1,4 +1,4 @@
-﻿# PDF AutoKit â€” PDF Automation Toolkit
+# PDF AutoKit — PDF Automation Toolkit
 
 Merge, split, rotate, compress and extract text from PDFs from one small CLI. Built on [`pypdf`](https://pypi.org/project/pypdf/) (pure Python, offline). Inputs are never modified and outputs never silently overwrite existing files.
 
